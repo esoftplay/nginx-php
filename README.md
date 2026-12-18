@@ -17,7 +17,7 @@ $ cd nginx-php
 
 followed by
 ```
-$ docker build -t nginx-php:php74 . # PHP 7.4.x
+$ docker build -t nginx-php .
 ```
 
 ## Pulling from Docker Hub
@@ -29,6 +29,12 @@ $ docker pull esoftplay/nginx-php:latest
 To run the container:
 ```
 $ sudo docker run -d esoftplay/nginx-php:latest
+```
+
+## login
+To get inside the container:
+```
+$ docker run --rm -it nginx-php bash
 ```
 
 Default web root:
