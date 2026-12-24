@@ -109,6 +109,7 @@ RUN cp ${php_conf} ${php_conf}.orig \
     && touch  /etc/auto_prepend_file.php \
     && sed \
         -e 's/short_open_tag = Off/short_open_tag = On/g' \
+        -e 's/expose_php = On/expose_php = Off/g' \
         -e 's/; max_input_vars = 1000/max_input_vars = 1000000/g' \
         -e 's/default_socket_timeout = 60/; default_socket_timeout = 60/g' \
         -e 's/auto_prepend_file =/auto_prepend_file = \/etc\/auto_prepend_file.php/g' \
