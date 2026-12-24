@@ -91,10 +91,12 @@ RUN mkdir -p /run/php && chown -R nginx:nginx /run/php \
     && sed -i -e "s/^user = .*/user = nginx/g" ${fpm_conf} \
     && sed -i -e "s/^group = .*/group = nginx/g" ${fpm_conf} \
     && sed -i -e "s/^;clear_env = no$/clear_env = no/" ${fpm_conf} \
-    && sed -i -e "s|^listen = .*|listen = /run/php/php85-fpm.sock|g" ${fpm_conf} \
+    && sed -i -e "s|^listen = .*|listen = /run/php/php-fpm.sock|g" ${fpm_conf} \
     && sed -i -e "s|^;listen\.owner = .*|listen.owner = nginx|g" ${fpm_conf} \
     && sed -i -e "s|^;listen\.group = .*|listen.group = nginx|g" ${fpm_conf} \
     && sed -i -e "s|^;listen\.mode = .*|listen.mode = 0660|g" ${fpm_conf}
+# pm.max_children=4 itu kecil gampang lemot sesuaikan dengan kebutuhan
+# pm.max_children = Available RAM for PHP-FPM (MB) ÷ Average RAM per PHP worker (MB)
 
 RUN cp ${php_conf} ${php_conf}.orig \
     && touch  /etc/auto_prepend_file.php \
