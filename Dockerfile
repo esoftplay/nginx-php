@@ -53,6 +53,13 @@ RUN apk add --no-cache \
         php85-ldap \
         php85-imap \
         php85-sqlite3 \
+        php85-ftp \
+        php85-gettext \
+        php85-shmop \
+        php85-sockets \
+        php85-sysvmsg \
+        php85-sysvsem \
+        php85-sysvshm \
         php85-pecl-imagick \
         php85-pecl-redis \
         php85-pecl-apcu \
