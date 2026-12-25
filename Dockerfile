@@ -2,7 +2,8 @@ FROM alpine:3.25
 
 ENV NGINX_VERSION=1.30.9
 ENV php_conf=/etc/php85/php.ini
-ENV fpm_conf=/etc/php85/php-fpm.d/www.conf
+ENV www_conf=/etc/php85/php-fpm.d/www.conf
+ENV fpm_conf=/etc/php85/php-fpm.conf
 ENV COMPOSER_VERSION=2.11.4
 
 # Base tools, Nginx, Supervisor, Python (opsional jika dipakai start.sh / tools)
@@ -89,19 +90,19 @@ RUN mkdir -p /run/php && chown -R nginx:nginx /run/php \
     && sed -i -e "s/upload_max_filesize\s*=\s*2M/upload_max_filesize = 100M/g" ${php_conf} \
     && sed -i -e "s/post_max_size\s*=\s*8M/post_max_size = 100M/g" ${php_conf} \
     && sed -i -e "s/variables_order = \"GPCS\"/variables_order = \"EGPCS\"/g" ${php_conf} \
-    && sed -i -e "s/;catch_workers_output\s*=\s*yes/catch_workers_output = yes/g" ${fpm_conf} \
-    && sed -i -e "s/pm.max_children = 5/pm.max_children = 4/g" ${fpm_conf} \
-    && sed -i -e "s/pm.start_servers = 2/pm.start_servers = 3/g" ${fpm_conf} \
-    && sed -i -e "s/pm.min_spare_servers = 1/pm.min_spare_servers = 2/g" ${fpm_conf} \
-    && sed -i -e "s/pm.max_spare_servers = 3/pm.max_spare_servers = 4/g" ${fpm_conf} \
-    && sed -i -e "s/pm.max_requests = 500/pm.max_requests = 200/g" ${fpm_conf} \
-    && sed -i -e "s/^user = .*/user = nginx/g" ${fpm_conf} \
-    && sed -i -e "s/^group = .*/group = nginx/g" ${fpm_conf} \
-    && sed -i -e "s/^;clear_env = no$/clear_env = no/" ${fpm_conf} \
-    && sed -i -e "s|^listen = .*|listen = /run/php/php-fpm.sock|g" ${fpm_conf} \
-    && sed -i -e "s|^;listen\.owner = .*|listen.owner = nginx|g" ${fpm_conf} \
-    && sed -i -e "s|^;listen\.group = .*|listen.group = nginx|g" ${fpm_conf} \
-    && sed -i -e "s|^;listen\.mode = .*|listen.mode = 0660|g" ${fpm_conf}
+    && sed -i -e "s/;catch_workers_output\s*=\s*yes/catch_workers_output = yes/g" ${www_conf} \
+    && sed -i -e "s/pm.max_children = 5/pm.max_children = 4/g" ${www_conf} \
+    && sed -i -e "s/pm.start_servers = 2/pm.start_servers = 3/g" ${www_conf} \
+    && sed -i -e "s/pm.min_spare_servers = 1/pm.min_spare_servers = 2/g" ${www_conf} \
+    && sed -i -e "s/pm.max_spare_servers = 3/pm.max_spare_servers = 4/g" ${www_conf} \
+    && sed -i -e "s/pm.max_requests = 500/pm.max_requests = 200/g" ${www_conf} \
+    && sed -i -e "s/^user = .*/user = nginx/g" ${www_conf} \
+    && sed -i -e "s/^group = .*/group = nginx/g" ${www_conf} \
+    && sed -i -e "s/^;clear_env = no$/clear_env = no/" ${www_conf} \
+    && sed -i -e "s|^listen = .*|listen = /run/php/php-fpm.sock|g" ${www_conf} \
+    && sed -i -e "s|^;listen\.owner = .*|listen.owner = nginx|g" ${www_conf} \
+    && sed -i -e "s|^;listen\.group = .*|listen.group = nginx|g" ${www_conf} \
+    && sed -i -e "s|^;listen\.mode = .*|listen.mode = 0660|g" ${www_conf}
 # pm.max_children=4 itu kecil gampang lemot sesuaikan dengan kebutuhan
 # pm.max_children = Available RAM for PHP-FPM (MB) ÷ Average RAM per PHP worker (MB)
 
