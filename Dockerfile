@@ -53,6 +53,9 @@ RUN apk add --no-cache \
         php85-soap \
         php85-ldap \
         php85-imap \
+        php85-fileinfo \
+        php85-iconv \
+        php85-ctype \
         php85-sqlite3 \
         php85-ftp \
         php85-gettext \
@@ -85,6 +88,8 @@ RUN addgroup -S nginx 2>/dev/null || true \
 
 # Konfigurasi PHP-FPM, php.ini & Unix Socket
 RUN mkdir -p /run/php && chown -R nginx:nginx /run/php \
+    && sed -i -e "s/error_reporting =.*/error_reporting = E_ALL/g" ${php_conf} \
+    && sed -i -e "s~;error_log = syslog~error_log = /dev/stderr~g" ${php_conf} \
     && sed -i -e "s/;cgi.fix_pathinfo=1/cgi.fix_pathinfo=0/g" ${php_conf} \
     && sed -i -e "s/memory_limit\s*=\s*.*/memory_limit = 256M/g" ${php_conf} \
     && sed -i -e "s/upload_max_filesize\s*=\s*2M/upload_max_filesize = 100M/g" ${php_conf} \
