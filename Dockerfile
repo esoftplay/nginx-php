@@ -8,67 +8,86 @@ ENV COMPOSER_VERSION=2.11.4
 
 # Base tools, Nginx, Supervisor, Python (opsional jika dipakai start.sh / tools)
 RUN apk add --no-cache \
-        bash \
-        ca-certificates \
-        curl \
-        git \
-        openssh-client \
-        rsync \
-        nano \
-        vim \
-        tzdata \
-        nginx \
-        supervisor \
-        autoconf \
-        gcc \
-        g++ \
-        make \
-        pkgconfig \
-        libmcrypt-dev \
-        python3 \
-        py3-pip \
-        php85 \
-        php85-fpm \
-        php85-cli \
-        php85-common \
-        php85-dev \
-        php85-curl \
-        php85-gd \
-        php85-intl \
-        php85-mbstring \
-        php85-mysqli \
-        php85-pdo_mysql \
-        php85-openssl \
-        php85-phar \
-        php85-session \
-        php85-xml \
-        php85-simplexml \
-        php85-dom \
-        php85-xmlreader \
-        php85-xmlwriter \
-        php85-xsl \
-        php85-zip \
-        php85-bcmath \
-        php85-bz2 \
-        php85-soap \
-        php85-ldap \
-        php85-imap \
-        php85-fileinfo \
-        php85-iconv \
-        php85-ctype \
-        php85-sqlite3 \
-        php85-ftp \
-        php85-gettext \
-        php85-shmop \
-        php85-sockets \
-        php85-sysvmsg \
-        php85-sysvsem \
-        php85-sysvshm \
-        php85-pecl-imagick \
-        php85-pecl-redis \
-        php85-pecl-apcu \
-        php85-pecl-memcached \
-        php-pear \
+    # 1. System Utilities & Tools
+    bash \
+    ca-certificates \
+    curl \
+    git \
+    openssh-client \
+    rsync \
+    tzdata \
+    nano \
+    vim \
+    # 2. Build Tools & Dependencies
+    autoconf \
+    gcc \
+    g++ \
+    make \
+    pkgconfig \
+    libmcrypt-dev \
+    # 3. Web Server & Process Management
+    nginx \
+    supervisor \
+    # 4. Python Environment
+    python3 \
+    py3-pip \
+    # 5. PHP Core & CLI
+    php85 \
+    php85-cli \
+    php85-common \
+    php85-dev \
+    php85-fpm \
+    php-pear \
+    # 6. PHP Basic & Data Handling Extensions
+    php85-bcmath \
+    php85-bz2 \
+    php85-calendar \
+    php85-ctype \
+    php85-exif \
+    php85-ffi \
+    php85-fileinfo \
+    php85-gettext \
+    php85-iconv \
+    php85-intl \
+    php85-mbstring \
+    php85-phar \
+    php85-posix \
+    php85-shmop \
+    php85-sodium \
+    php85-tokenizer \
+    # 7. PHP Networking, Protocols & IPC
+    php85-curl \
+    php85-ftp \
+    php85-imap \
+    php85-ldap \
+    php85-openssl \
+    php85-pcntl \
+    php85-soap \
+    php85-sockets \
+    php85-sysvmsg \
+    php85-sysvsem \
+    php85-sysvshm \
+    # 8. PHP Databases
+    php85-mysqli \
+    php85-pdo_mysql \
+    php85-pdo_sqlite \
+    php85-sqlite3 \
+    # 9. PHP XML & DOM
+    php85-dom \
+    php85-simplexml \
+    php85-xml \
+    php85-xmlreader \
+    php85-xmlwriter \
+    php85-xsl \
+    # 10. PHP Media & Compression
+    php85-gd \
+    php85-zip \
+    # 11. PHP PECL Extensions & Caching
+    php85-pecl-apcu \
+    php85-pecl-imagick \
+    php85-pecl-memcached \
+    php85-pecl-redis \
+    php85-session \
     && mkdir -p /run/php /run/nginx /var/log/nginx /etc/nginx/conf.d
 
 # Install mcrypt
