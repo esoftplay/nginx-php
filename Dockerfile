@@ -127,6 +127,7 @@ COPY ./nginx.conf /etc/nginx/nginx.conf
 COPY html /usr/share/nginx/html
 COPY ./start.sh /start.sh
 RUN chmod +x /start.sh
+RUN chown -Rf nginx:nginx /usr/share/nginx/html
 
 EXPOSE 80
 
